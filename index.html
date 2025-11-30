@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Sem Rolagem e Com Efeitos</title>
+    <style>
+        /* * 1. DEFINIÇÃO DA ANIMAÇÃO DE FLUTUAÇÃO CONTÍNUA
+         */
+        @keyframes flutuar {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px); /* Movimento vertical */
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* * 2. ESTILOS GERAIS E FUNDO 
+         */
+        body {
+            /* Garantem que a página ocupe 100% da tela */
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            /* Desabilita rolagem */
+            overflow: hidden;
+            
+            /* Fundo Inicial: https://xatimg.com/image/a0A78sauKM8j.png */
+            background-image: url('https://xatimg.com/image/a0A78sauKM8j.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* Transição suave para a mudança de fundo no hover */
+            transition: background-image 0.5s ease-in-out;
+            
+            /* CENTRALIZAÇÃO HORIZONTAL e PONTO INICIAL VERTICAL (Meio da tela) */
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+        }
+
+        /* * 3. EFEITO DE MOVIMENTO PARALLAX INVERSO 
+         * Imagem: https://xatimg.com/image/zYIVcdAtEX6o.png
+         */
+        #efeito {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: url('https://xatimg.com/image/zYIVcdAtEX6o.png');
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.1s ease-out; 
+        }
+
+        /* * 4. CONTAINER E LOGO 
+         */
+        #logo-container {
+            display: inline-block;
+            cursor: pointer;
+            z-index: 10;
+            
+            /* DESLOCAMENTO VERTICAL ATUALIZADO: Desce 25% (15% anterior + 10% atual) */
+            transform: translateY(25vh); 
+            transition: transform 0.5s ease-out;
+        }
+        
+        #logo {
+            display: block;
+            /* Logo: https://xatimg.com/image/epaZnNiIjlkE.png */
+            background-image: url('https://xatimg.com/image/epaZnNiIjlkE.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            
+            /* TAMANHO ATUAL */
+            width: 600px; 
+            height: 600px;
+            
+            /* APLICAÇÃO DA ANIMAÇÃO DE FLUTUAÇÃO CONTÍNUA */
+            animation: flutuar 4s ease-in-out infinite; 
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div id="efeito"></div>
+
+    <div id="logo-container">
+        <div id="logo"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoContainer = document.getElementById('logo-container');
+            const efeitoDiv = document.getElementById('efeito');
+            const body = document.body;
+            
+            // URLs dos Fundos
+            const originalBackground = 'url("https://xatimg.com/image/a0A78sauKM8j.png")';
+            const hoverBackground = 'url("https://xatimg.com/image/xcfHzYejc9lh.png")';
+
+            /*
+             * LÓGICA DE TROCA DE FUNDO AO PASSAR O MOUSE
+             */
+            logoContainer.addEventListener('mouseenter', function() {
+                body.style.backgroundImage = hoverBackground;
+            });
+
+            logoContainer.addEventListener('mouseleave', function() {
+                body.style.backgroundImage = originalBackground;
+            });
+
+
+            /*
+             * LÓGICA DE MOVIMENTO PARALLAX INVERSO
+             */
+            document.addEventListener('mousemove', function(e) {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                
+                const mouseX = e.clientX - w / 2;
+                const mouseY = e.clientY - h / 2;
+                
+                const moveX = -(mouseX / w) * 20; 
+                const moveY = -(mouseY / h) * 15;
+
+                efeitoDiv.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+    </script>
+
+</body>
+</html>
